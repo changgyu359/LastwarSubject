@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemySO : ScriptableObject
 {
     public int hp;
-    public int att;
     public float speed;
+    public bool isBoss;
 
 }

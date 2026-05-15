@@ -12,6 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb6739cb138ed6f46bd3c6c6f03486e8, type: 3}
   m_Name: small
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
-  hp: 5
-  att: 1
-  speed: 2
+  hp: 3
+  speed: 4

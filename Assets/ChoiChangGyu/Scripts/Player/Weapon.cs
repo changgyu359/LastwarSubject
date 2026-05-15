@@ -33,7 +33,7 @@ public class Weapon : MonoBehaviour
                 }
             }
             //노는애 없으면 새로 만들어서 발사
-            Bullet bullet = Instantiate(bulletPF);
+            Bullet bullet = Instantiate(bulletPF,Players.Instance.bulletParents);
             bulletList.Add(bullet);
             bullet.SetInit(shootPos.position);
             bullet.Launch(Players.Instance.Att);

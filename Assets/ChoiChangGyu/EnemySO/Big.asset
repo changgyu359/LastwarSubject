@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Big
   m_EditorClassIdentifier: Assembly-CSharp::EnemySO
   hp: 100
-  att: 10
   speed: 3
+  isBoss: 1

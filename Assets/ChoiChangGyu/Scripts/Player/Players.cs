@@ -16,9 +16,16 @@ public class Players : MonoBehaviour
     [SerializeField]
     private Character characterPF;
 
+   
+    public Transform bulletParents;
+
     private int activeCharacterCount = 0;
     public int ActiveCharacterCount
-    { get { return activeCharacterCount; } }
+    { get { return activeCharacterCount; }
+        set { activeCharacterCount = value;
+            if (activeCharacterCount <= 0)
+                GameOver();
+        } }
 
     public int Att
     { get; private set; }
@@ -35,43 +42,66 @@ public class Players : MonoBehaviour
         GenerateSlots();
 
         GetCharacter();
+
+        Att = 1;
     }
 
+    
+    public List<Character> GetActiveCharacters()
+    {
+        List<Character> activeList = new List<Character>();
+        for (int i = 0; i < characters.Count; i++)
+        {
+            if (characters[i].gameObject.activeSelf)
+            {
+                activeList.Add(characters[i]);
+            }
+        }
+        return activeList;
+    }
     public void GetCharacter()
     {
         if(ActiveCharacterCount>=maxSlots) return;
         Character targetChar = null;
 
         for(int i=0; i<characters.Count; i++)
+        {
             if (!characters[i].gameObject.activeSelf)
             {
                 targetChar = characters[i];
+                targetChar.gameObject.SetActive(true);
                 break;
             }
+        }
+           
 
         if(targetChar==null)
         {
             targetChar = Instantiate(characterPF, this.transform);
             characters.Add(targetChar);
+            targetChar.SetTargetPosition(slotPositions[activeCharacterCount]);
         }
 
-        targetChar.gameObject.SetActive(true);
         
-        targetChar.SetTargetPosition(slotPositions[activeCharacterCount]);
+        
+        
         activeCharacterCount++;
+        UiManager.Instance.curActiveCountUpdate(activeCharacterCount);
+        
 
     }
 
     public void DeacttiveCharacter()
     {
-        if (activeCharacterCount <= 0) return;
+        if (ActiveCharacterCount <= 0) return;
         
         for (int i = characters.Count - 1; i >= 0; i--)
         {
             if(characters[i].gameObject.activeSelf)
             {
                 characters[i].gameObject.SetActive(false);
-                activeCharacterCount--;
+                --ActiveCharacterCount;
+                UiManager.Instance.curActiveCountUpdate(activeCharacterCount);
                 return;
 
             }
@@ -107,12 +137,18 @@ public class Players : MonoBehaviour
             }
 
             float angle = countInCurrentLayer * (2f * Mathf.PI / elementsInLayer);
-            float radius = (layer + 1) * 1.5f;
+            float radius = (layer + 1) * 1f;
 
             Vector3 pos = new Vector3(Mathf.Cos(angle)*radius,0,Mathf.Sin(angle)*radius);
             slotPositions.Add(pos);
             countInCurrentLayer++;
         }
+    }
+
+    private void GameOver()
+    {
+        Time.timeScale = 0;
+        UiManager.Instance.ShowResult();
     }
 
 
